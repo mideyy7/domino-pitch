@@ -101,8 +101,8 @@
   .node circle.core { transition: fill .25s, stroke .25s; }
   .node:hover circle.core, .node:focus circle.core { stroke: #fff; }
   .node:focus { outline: none; }
-  .node text { font-family: var(--sans); font-size: 21px; fill: #d9d5c6; pointer-events: none; }
-  .node text.sector { font-family: var(--mono); font-size: 15px; fill: var(--faint); letter-spacing: .08em; }
+  .node text { font-family: var(--sans); font-size: 22px; fill: #d9d5c6; pointer-events: none; paint-order: stroke; stroke: #10150f; stroke-width: 7px; stroke-linejoin: round; }
+  .node text.sector { font-family: var(--mono); font-size: 16px; fill: #7d8879; letter-spacing: .06em; }
   .edge { stroke: #3a4637; stroke-width: 2.2; fill: none; transition: stroke .25s; }
   .edge.or { stroke-dasharray: 7 6; }
   .edge.cut { stroke: #7a2b23; }
@@ -269,7 +269,7 @@
       <div class="console-body">
         <div class="map">
           <div class="hint" id="hint">Tap “Substation North” to report it failed</div>
-          <svg id="graph" viewBox="-40 40 1080 920" role="img" aria-label="Dependency map of 13 services in a fictional Manchester"></svg>
+          <svg id="graph" viewBox="-40 40 1080 950" role="img" aria-label="Dependency map of 13 services in a fictional Manchester"></svg>
           <div class="controls">
             <div class="scrub">
               <label for="t">Clock</label>
@@ -486,10 +486,9 @@
     const C = 2 * Math.PI * (R + 9);
     ring.style.strokeDasharray = C; ring.style.strokeDashoffset = C;
     const core = el("circle", { class: "core", cx: x, cy: y, r: R, fill: COL.working, stroke: "#0a0d0b", "stroke-width": 3 }, g);
-    const below = y > 820;
-    const lab = el("text", { x, y: below ? y - R - 22 : y + R + 34, "text-anchor": "middle" }, g);
+        const lab = el("text", { x, y: y + R + 36, "text-anchor": "middle" }, g);
     lab.textContent = n.name;
-    const sec = el("text", { x, y: below ? y - R - 46 : y + R + 56, "text-anchor": "middle", class: "sector" }, g);
+    const sec = el("text", { x, y: y + R + 58, "text-anchor": "middle", class: "sector" }, g);
     sec.textContent = SECTOR[n.sector] + (n.bufferMinutes ? " · " + (n.bufferLabel || "backup") + " " + (n.bufferMinutes % 60 ? n.bufferMinutes + "m" : n.bufferMinutes / 60 + "h") : "");
     const toggle = () => { failed.has(n.id) ? failed.delete(n.id) : failed.add(n.id); stop(); render(); };
     g.addEventListener("click", toggle);
